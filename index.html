@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#f4ead5">
   <title>Ahkam ul Quran</title>
+
   <style>
     :root {
       --cream: #f4ead5;
@@ -17,13 +18,14 @@
       --ink: #20312c;
       --muted: #65726b;
       --line: #ded1b5;
-      --shadow: 0 12px 34px rgba(36, 54, 47, .15);
+      --shadow: 0 12px 34px rgba(36, 54, 47, 0.15);
       --radius: 18px;
     }
 
     * { box-sizing: border-box; }
 
-    html, body {
+    html,
+    body {
       width: 100%;
       height: 100%;
       margin: 0;
@@ -32,17 +34,19 @@
     body {
       color: var(--ink);
       background:
-        radial-gradient(circle at 16px 16px, rgba(183, 138, 62, .12) 1.4px, transparent 1.6px) 0 0 / 32px 32px,
-        linear-gradient(45deg, transparent 47%, rgba(50, 107, 93, .055) 48%, rgba(50, 107, 93, .055) 52%, transparent 53%) 0 0 / 52px 52px,
-        linear-gradient(-45deg, transparent 47%, rgba(173, 98, 85, .035) 48%, rgba(173, 98, 85, .035) 52%, transparent 53%) 0 0 / 52px 52px,
+        radial-gradient(circle at 16px 16px, rgba(183, 138, 62, 0.12) 1.4px, transparent 1.6px) 0 0 / 32px 32px,
+        linear-gradient(45deg, transparent 47%, rgba(50, 107, 93, 0.055) 48%, rgba(50, 107, 93, 0.055) 52%, transparent 53%) 0 0 / 52px 52px,
+        linear-gradient(-45deg, transparent 47%, rgba(173, 98, 85, 0.035) 48%, rgba(173, 98, 85, 0.035) 52%, transparent 53%) 0 0 / 52px 52px,
         var(--cream);
       font-family: Georgia, "Times New Roman", serif;
       overflow: hidden;
     }
 
-    button, select, input, a { font: inherit; }
-
-    button, select, input, a {
+    button,
+    select,
+    input,
+    a {
+      font: inherit;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -50,9 +54,11 @@
     select:focus-visible,
     input:focus-visible,
     a:focus-visible {
-      outline: 4px solid rgba(173, 98, 85, .32);
+      outline: 4px solid rgba(173, 98, 85, 0.32);
       outline-offset: 2px;
     }
+
+    [hidden] { display: none !important; }
 
     .app {
       height: 100dvh;
@@ -70,9 +76,9 @@
       justify-content: space-between;
       gap: 18px;
       padding: 13px 18px;
-      border: 1px solid rgba(183, 138, 62, .48);
+      border: 1px solid rgba(183, 138, 62, 0.48);
       border-radius: var(--radius);
-      background: rgba(255, 253, 247, .96);
+      background: rgba(255, 253, 247, 0.96);
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -83,7 +89,7 @@
       position: absolute;
       width: 115px;
       height: 115px;
-      border: 2px solid rgba(183, 138, 62, .22);
+      border: 2px solid rgba(183, 138, 62, 0.22);
       transform: rotate(45deg);
       pointer-events: none;
     }
@@ -102,7 +108,7 @@
       color: var(--green);
       font-size: clamp(1.55rem, 3vw, 2.2rem);
       line-height: 1.05;
-      letter-spacing: .015em;
+      letter-spacing: 0.015em;
     }
 
     .brand p {
@@ -111,14 +117,14 @@
       font-size: 1rem;
     }
 
-    .mobile-chooser {
+    .mobile-chapter-chooser {
       position: relative;
       z-index: 1;
       display: none;
       width: 100%;
     }
 
-    .mobile-chooser label {
+    .mobile-chapter-chooser label {
       display: block;
       margin-bottom: 5px;
       color: var(--green);
@@ -126,7 +132,7 @@
       font-weight: 700;
     }
 
-    .mobile-chooser select {
+    .mobile-chapter-chooser select {
       width: 100%;
       min-height: 50px;
       padding: 0 42px 0 14px;
@@ -147,9 +153,9 @@
     .sidebar,
     .reader {
       min-height: 0;
-      border: 1px solid rgba(183, 138, 62, .45);
+      border: 1px solid rgba(183, 138, 62, 0.45);
       border-radius: var(--radius);
-      background: rgba(255, 253, 247, .97);
+      background: rgba(255, 253, 247, 0.97);
       box-shadow: var(--shadow);
       overflow: hidden;
     }
@@ -167,14 +173,14 @@
       font-weight: 700;
     }
 
-    .document-list {
+    .chapter-list {
       min-height: 0;
       padding: 9px;
       overflow-y: auto;
       overscroll-behavior: contain;
     }
 
-    .document-button {
+    .chapter-button {
       width: 100%;
       min-height: 54px;
       display: flex;
@@ -191,12 +197,12 @@
       cursor: pointer;
     }
 
-    .document-button:hover {
+    .chapter-button:hover {
       border-color: var(--gold-light);
       background: #f8f0df;
     }
 
-    .document-button.active {
+    .chapter-button.active {
       border-color: var(--green);
       color: #fff;
       background: var(--green);
@@ -211,18 +217,18 @@
       border-radius: 10px;
       color: var(--coral);
       background: #f7e8e3;
-      font-size: .78rem;
+      font-size: 0.78rem;
       font-weight: 700;
     }
 
-    .document-button.active .pdf-badge {
+    .chapter-button.active .pdf-badge {
       color: var(--green);
       background: #fff8e9;
     }
 
     .reader {
-      display: grid;
-      grid-template-rows: auto auto minmax(0, 1fr);
+      display: flex;
+      flex-direction: column;
     }
 
     .reader-titlebar {
@@ -247,10 +253,17 @@
       text-overflow: ellipsis;
     }
 
+    .desktop-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
     .action-link,
     .action-button,
     .page-button,
-    .zoom-button {
+    .zoom-button,
+    .options-toggle {
       min-width: 46px;
       min-height: 46px;
       display: inline-flex;
@@ -270,13 +283,47 @@
     .action-link:hover,
     .action-button:hover,
     .page-button:hover,
-    .zoom-button:hover {
+    .zoom-button:hover,
+    .options-toggle:hover {
       background: #f7efde;
     }
 
     button:disabled {
-      opacity: .45;
+      opacity: 0.45;
       cursor: not-allowed;
+    }
+
+    .options-toggle {
+      display: none;
+      flex: 0 0 auto;
+    }
+
+    .mobile-options-panel {
+      display: none;
+      padding: 8px;
+      border-bottom: 1px solid var(--line);
+      background: #fffaf0;
+    }
+
+    .mobile-options-inner {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mobile-options-inner .action-link,
+    .mobile-options-inner .action-button {
+      width: 100%;
+      min-width: 0;
+    }
+
+    .mobile-zoom-controls {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding-top: 2px;
     }
 
     .controls {
@@ -285,17 +332,22 @@
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 14px;
       padding: 7px 10px;
       border-bottom: 1px solid var(--line);
       background: #fffaf0;
     }
 
     .page-controls,
-    .zoom-controls {
+    .desktop-zoom-controls {
       display: flex;
       align-items: center;
       gap: 7px;
+    }
+
+    .desktop-zoom-controls {
+      padding-left: 14px;
+      border-left: 1px solid var(--line);
     }
 
     .page-field {
@@ -322,45 +374,76 @@
 
     .viewer-stage {
       position: relative;
+      flex: 1 1 auto;
       min-height: 0;
       overflow: auto;
       overscroll-behavior: contain;
       -webkit-overflow-scrolling: touch;
       background:
-        linear-gradient(90deg, rgba(183, 138, 62, .08), transparent 9%, transparent 91%, rgba(183, 138, 62, .08)),
+        linear-gradient(90deg, rgba(183, 138, 62, 0.08), transparent 9%, transparent 91%, rgba(183, 138, 62, 0.08)),
         #d9d8d3;
+      scrollbar-gutter: stable;
     }
 
-    .canvas-wrap {
+    .continuous-pages {
+      width: max-content;
       min-width: 100%;
       min-height: 100%;
       display: flex;
-      align-items: flex-start;
-      justify-content: center;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
       padding: 16px;
     }
 
-    #pdfCanvas {
+    .page-shell {
+      position: relative;
+      flex: 0 0 auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      border-radius: 3px;
+      background: #f8f8f6;
+      box-shadow: 0 7px 24px rgba(0, 0, 0, 0.18);
+      overflow: hidden;
+    }
+
+    .continuous-canvas {
       display: block;
       max-width: none;
       border-radius: 3px;
       background: #fff;
-      box-shadow: 0 7px 24px rgba(0, 0, 0, .22);
+      box-shadow: 0 7px 24px rgba(0, 0, 0, 0.22);
     }
+
+    .page-shell-label {
+      position: absolute;
+      top: 9px;
+      left: 9px;
+      z-index: 1;
+      padding: 5px 8px;
+      border-radius: 8px;
+      color: var(--green);
+      background: rgba(255, 253, 247, 0.88);
+      font-size: 0.9rem;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      pointer-events: none;
+    }
+
+    .page-shell.rendered .page-shell-label { opacity: 0.28; }
 
     .status {
       position: absolute;
       inset: 0;
-      z-index: 3;
+      z-index: 5;
       display: grid;
       place-items: center;
       padding: 24px;
       color: var(--green);
-      background: rgba(255, 253, 247, .94);
+      background: rgba(255, 253, 247, 0.94);
       text-align: center;
     }
-
-    .status[hidden] { display: none; }
 
     .status-card {
       width: min(520px, 100%);
@@ -385,8 +468,6 @@
     }
 
     @media (max-width: 800px) {
-      body { overflow: hidden; }
-
       .app {
         padding: 7px;
         gap: 7px;
@@ -406,7 +487,7 @@
 
       .brand p { display: none; }
 
-      .mobile-chooser {
+      .mobile-chapter-chooser {
         display: block;
         margin-top: 9px;
       }
@@ -429,24 +510,25 @@
         gap: 6px;
       }
 
-      .current-title {
-        font-size: 1rem;
-      }
+      .current-title { font-size: 1rem; }
+      .desktop-actions { display: none; }
 
-      .action-link,
-      .action-button {
-        min-width: 44px;
+      .options-toggle {
+        display: inline-flex;
+        min-width: 48px;
         min-height: 44px;
-        padding: 0 9px;
+        padding: 0 10px;
       }
 
-      .action-text { display: none; }
+      .mobile-options-panel { display: block; }
 
       .controls {
         min-height: 54px;
         padding: 5px 6px;
         gap: 6px;
       }
+
+      .desktop-zoom-controls { display: none; }
 
       .page-button,
       .zoom-button {
@@ -456,29 +538,33 @@
       }
 
       .page-field {
-        width: 58px;
+        width: 62px;
         min-height: 44px;
       }
 
       .page-total { min-width: 48px; }
-      .zoom-label { min-width: 51px; }
-
-      .canvas-wrap { padding: 9px; }
+      .continuous-pages { padding: 9px; gap: 12px; }
     }
 
     @media (max-width: 430px) {
       .header { padding: 9px; }
       .brand h1 { font-size: 1.42rem; }
-      .mobile-chooser { margin-top: 7px; }
-      .mobile-chooser label { display: none; }
-      .mobile-chooser select { min-height: 46px; }
+      .mobile-chapter-chooser { margin-top: 7px; }
+      .mobile-chapter-chooser label { display: none; }
+      .mobile-chapter-chooser select { min-height: 46px; }
       .reader-titlebar { min-height: 48px; }
-      .controls { justify-content: space-between; }
-      .page-controls, .zoom-controls { gap: 4px; }
-      .page-button, .zoom-button { min-width: 41px; min-height: 42px; padding: 0 7px; }
-      .page-field { width: 52px; min-height: 42px; }
-      .page-total { min-width: 40px; font-size: .94rem; }
-      .zoom-label { display: none; }
+      .options-toggle .options-text { display: none; }
+      .controls { justify-content: center; }
+      .page-controls { gap: 5px; }
+      .page-button { min-width: 43px; min-height: 42px; padding: 0 7px; }
+      .page-field { width: 56px; min-height: 42px; }
+      .page-total { min-width: 42px; font-size: 0.94rem; }
+      .mobile-options-inner { gap: 6px; }
+      .mobile-options-inner .action-link,
+      .mobile-options-inner .action-button { min-height: 44px; padding: 0 8px; }
+      .mobile-options-inner .action-text { display: none; }
+      .mobile-zoom-controls { gap: 6px; }
+      .mobile-zoom-controls .zoom-label { min-width: 48px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -486,41 +572,70 @@
     }
   </style>
 </head>
+
 <body>
   <main class="app">
     <header class="header">
       <div class="brand">
         <h1>Ahkam ul Quran</h1>
-        <p>Select a reading and use the page controls below.</p>
+        <p>Choose a chapter and begin.</p>
       </div>
 
-      <div class="mobile-chooser">
-        <label for="mobileSelect">Choose a reading</label>
-        <select id="mobileSelect" aria-label="Choose a reading"></select>
+      <div class="mobile-chapter-chooser">
+        <label for="mobileChapterSelect">Choose a chapter</label>
+        <select id="mobileChapterSelect" aria-label="Choose a chapter"></select>
       </div>
     </header>
 
     <section class="main-layout" aria-label="PDF reader">
-      <aside class="sidebar" aria-label="Contents">
-        <div class="sidebar-heading">Contents</div>
-        <nav id="documentList" class="document-list"></nav>
+      <aside class="sidebar" aria-label="Chapters">
+        <div class="sidebar-heading">Chapters</div>
+        <nav id="chapterList" class="chapter-list"></nav>
       </aside>
 
       <section class="reader">
         <div class="reader-titlebar">
           <div id="currentTitle" class="current-title">Introduction</div>
-          <a id="openButton" class="action-link" href="intro.pdf" target="_blank" rel="noopener" aria-label="Open original PDF">
-            ↗ <span class="action-text">Open</span>
-          </a>
-          <a id="downloadButton" class="action-link" href="intro.pdf" download aria-label="Download PDF">
-            ↓ <span class="action-text">Download</span>
-          </a>
-          <button id="fullscreenButton" class="action-button" type="button" aria-label="Full screen">
-            ⛶ <span class="action-text">Full screen</span>
+
+          <div class="desktop-actions">
+            <a class="action-link open-pdf-link" href="intro.pdf" target="_blank" rel="noopener" aria-label="Open original PDF">
+              ↗ <span class="action-text">Open</span>
+            </a>
+            <a class="action-link download-pdf-link" href="intro.pdf" download aria-label="Download PDF">
+              ↓ <span class="action-text">Download</span>
+            </a>
+            <button class="action-button fullscreen-button" type="button" aria-label="Full screen">
+              ⛶ <span class="action-text">Full screen</span>
+            </button>
+          </div>
+
+          <button id="optionsToggle" class="options-toggle" type="button" aria-expanded="false" aria-controls="mobileOptionsPanel">
+            ⋯ <span class="options-text">Options</span>
           </button>
         </div>
 
-        <div class="controls" aria-label="PDF controls">
+        <div id="mobileOptionsPanel" class="mobile-options-panel" hidden>
+          <div class="mobile-options-inner">
+            <a class="action-link open-pdf-link" href="intro.pdf" target="_blank" rel="noopener" aria-label="Open original PDF">
+              ↗ <span class="action-text">Open</span>
+            </a>
+            <a class="action-link download-pdf-link" href="intro.pdf" download aria-label="Download PDF">
+              ↓ <span class="action-text">Download</span>
+            </a>
+            <button class="action-button fullscreen-button" type="button" aria-label="Full screen">
+              ⛶ <span class="action-text">Full screen</span>
+            </button>
+
+            <div class="mobile-zoom-controls" aria-label="Zoom controls">
+              <button class="zoom-button zoom-out-button" type="button" aria-label="Zoom out">−</button>
+              <span class="zoom-label">Fit</span>
+              <button class="zoom-button zoom-in-button" type="button" aria-label="Zoom in">+</button>
+              <button class="zoom-button fit-button" type="button" aria-label="Fit pages to width">Fit</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="controls" aria-label="Page controls">
           <div class="page-controls">
             <button id="previousPage" class="page-button" type="button" aria-label="Previous page">←</button>
             <input id="pageNumber" class="page-field" type="number" min="1" value="1" inputmode="numeric" aria-label="Page number">
@@ -528,18 +643,16 @@
             <button id="nextPage" class="page-button" type="button" aria-label="Next page">→</button>
           </div>
 
-          <div class="zoom-controls">
-            <button id="zoomOut" class="zoom-button" type="button" aria-label="Zoom out">−</button>
-            <span id="zoomLabel" class="zoom-label">Fit</span>
-            <button id="zoomIn" class="zoom-button" type="button" aria-label="Zoom in">+</button>
-            <button id="fitButton" class="zoom-button" type="button" aria-label="Fit page to width">Fit</button>
+          <div class="desktop-zoom-controls" aria-label="Zoom controls">
+            <button class="zoom-button zoom-out-button" type="button" aria-label="Zoom out">−</button>
+            <span class="zoom-label">Fit</span>
+            <button class="zoom-button zoom-in-button" type="button" aria-label="Zoom in">+</button>
+            <button class="zoom-button fit-button" type="button" aria-label="Fit pages to width">Fit</button>
           </div>
         </div>
 
         <div id="viewerStage" class="viewer-stage">
-          <div class="canvas-wrap">
-            <canvas id="pdfCanvas" aria-label="PDF page"></canvas>
-          </div>
+          <div id="continuousPages" class="continuous-pages" aria-label="PDF pages"></div>
 
           <div id="status" class="status" role="status" aria-live="polite">
             <div class="status-card">
@@ -553,63 +666,75 @@
   </main>
 
   <script type="module">
-    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/build/pdf.min.mjs";
+    import * as pdfjsLib from "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/legacy/build/pdf.min.mjs";
 
     pdfjsLib.GlobalWorkerOptions.workerSrc =
-      "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/build/pdf.worker.min.mjs";
+      "https://cdn.jsdelivr.net/npm/pdfjs-dist@5.7.284/legacy/build/pdf.worker.min.mjs";
 
-    const documents = [
+    const chapters = [
       { title: "Introduction", file: "intro.pdf" },
       ...Array.from({ length: 10 }, (_, index) => ({
-        title: `Reading ${index + 1}`,
-        file: `${index + 1}.pdf`
+        title: `Chapter ${index + 1}`,
+        file: `chapter${index + 1}.pdf`
       }))
     ];
 
-    const documentList = document.getElementById("documentList");
-    const mobileSelect = document.getElementById("mobileSelect");
+    const chapterList = document.getElementById("chapterList");
+    const mobileChapterSelect = document.getElementById("mobileChapterSelect");
     const currentTitle = document.getElementById("currentTitle");
-    const openButton = document.getElementById("openButton");
-    const downloadButton = document.getElementById("downloadButton");
-    const fullscreenButton = document.getElementById("fullscreenButton");
     const previousPage = document.getElementById("previousPage");
     const nextPage = document.getElementById("nextPage");
     const pageNumber = document.getElementById("pageNumber");
     const pageTotal = document.getElementById("pageTotal");
-    const zoomOut = document.getElementById("zoomOut");
-    const zoomIn = document.getElementById("zoomIn");
-    const fitButton = document.getElementById("fitButton");
-    const zoomLabel = document.getElementById("zoomLabel");
+    const optionsToggle = document.getElementById("optionsToggle");
+    const mobileOptionsPanel = document.getElementById("mobileOptionsPanel");
     const viewerStage = document.getElementById("viewerStage");
-    const canvas = document.getElementById("pdfCanvas");
+    const continuousPages = document.getElementById("continuousPages");
     const status = document.getElementById("status");
     const statusTitle = document.getElementById("statusTitle");
     const statusMessage = document.getElementById("statusMessage");
 
-    let activeDocumentIndex = 0;
+    const openPdfLinks = document.querySelectorAll(".open-pdf-link");
+    const downloadPdfLinks = document.querySelectorAll(".download-pdf-link");
+    const fullscreenButtons = document.querySelectorAll(".fullscreen-button");
+    const zoomOutButtons = document.querySelectorAll(".zoom-out-button");
+    const zoomInButtons = document.querySelectorAll(".zoom-in-button");
+    const fitButtons = document.querySelectorAll(".fit-button");
+    const zoomLabels = document.querySelectorAll(".zoom-label");
+
+    let activeChapterIndex = 0;
     let pdfDocument = null;
     let loadingTask = null;
-    let renderTask = null;
+    let pageObserver = null;
+    let renderTasks = new Map();
     let currentPage = 1;
     let zoom = 1;
     let requestId = 0;
+    let viewGeneration = 0;
     let resizeTimer = null;
+    let scrollFrame = null;
+    let firstPageRatio = 1.414;
 
-    function buildNavigation() {
-      documents.forEach((item, index) => {
+    function buildChapterNavigation() {
+      chapters.forEach((chapter, index) => {
         const button = document.createElement("button");
         button.type = "button";
-        button.className = "document-button";
+        button.className = "chapter-button";
         button.dataset.index = String(index);
-        button.innerHTML = `<span class="pdf-badge">PDF</span><span>${item.title}</span>`;
-        button.addEventListener("click", () => loadDocument(index));
-        documentList.appendChild(button);
+        button.innerHTML = `<span class="pdf-badge">PDF</span><span>${chapter.title}</span>`;
+        button.addEventListener("click", () => loadChapter(index));
+        chapterList.appendChild(button);
 
         const option = document.createElement("option");
         option.value = String(index);
-        option.textContent = item.title;
-        mobileSelect.appendChild(option);
+        option.textContent = chapter.title;
+        mobileChapterSelect.appendChild(option);
       });
+    }
+
+    function setOptionsOpen(open) {
+      mobileOptionsPanel.hidden = !open;
+      optionsToggle.setAttribute("aria-expanded", String(open));
     }
 
     function showStatus(title, message) {
@@ -622,13 +747,19 @@
       status.hidden = true;
     }
 
-    function updateNavigation() {
-      document.querySelectorAll(".document-button").forEach((button, index) => {
-        const active = index === activeDocumentIndex;
+    function updateChapterNavigation() {
+      document.querySelectorAll(".chapter-button").forEach((button, index) => {
+        const active = index === activeChapterIndex;
         button.classList.toggle("active", active);
         button.setAttribute("aria-current", active ? "page" : "false");
       });
-      mobileSelect.value = String(activeDocumentIndex);
+
+      mobileChapterSelect.value = String(activeChapterIndex);
+    }
+
+    function updatePdfLinks(file) {
+      openPdfLinks.forEach(link => { link.href = file; });
+      downloadPdfLinks.forEach(link => { link.href = file; });
     }
 
     function updatePageControls() {
@@ -638,30 +769,104 @@
       pageTotal.textContent = total ? `/ ${total}` : "/ —";
       previousPage.disabled = !pdfDocument || currentPage <= 1;
       nextPage.disabled = !pdfDocument || currentPage >= total;
-      zoomOut.disabled = !pdfDocument || zoom <= 0.6;
-      zoomIn.disabled = !pdfDocument || zoom >= 3;
-      zoomLabel.textContent = zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`;
+
+      zoomOutButtons.forEach(button => {
+        button.disabled = !pdfDocument || zoom <= 0.6;
+      });
+
+      zoomInButtons.forEach(button => {
+        button.disabled = !pdfDocument || zoom >= 3;
+      });
+
+      fitButtons.forEach(button => {
+        button.disabled = !pdfDocument;
+      });
+
+      zoomLabels.forEach(label => {
+        label.textContent = zoom === 1 ? "Fit" : `${Math.round(zoom * 100)}%`;
+      });
     }
 
-    async function loadDocument(index) {
+    function cancelRendering() {
+      viewGeneration += 1;
+
+      renderTasks.forEach(task => {
+        try { task.cancel(); } catch (_) {}
+      });
+      renderTasks.clear();
+
+      if (pageObserver) {
+        pageObserver.disconnect();
+        pageObserver = null;
+      }
+    }
+
+    function getAvailableWidth() {
+      const horizontalPadding = window.innerWidth <= 800 ? 18 : 32;
+      return Math.max(240, viewerStage.clientWidth - horizontalPadding);
+    }
+
+    function getPixelRatio(viewport) {
+      let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+      const maxCanvasPixels = 16_000_000;
+      const requestedPixels = viewport.width * viewport.height * pixelRatio * pixelRatio;
+
+      if (requestedPixels > maxCanvasPixels) {
+        pixelRatio *= Math.sqrt(maxCanvasPixels / requestedPixels);
+      }
+
+      return Math.max(0.5, pixelRatio);
+    }
+
+    function sizeCanvas(canvas, viewport, pixelRatio) {
+      canvas.width = Math.max(1, Math.floor(viewport.width * pixelRatio));
+      canvas.height = Math.max(1, Math.floor(viewport.height * pixelRatio));
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+
+      const context = canvas.getContext("2d", { alpha: false });
+      context.setTransform(1, 0, 0, 1, 0, 0);
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, canvas.width, canvas.height);
+      return context;
+    }
+
+    function createPageShell(pageValue, width, height) {
+      const shell = document.createElement("section");
+      shell.className = "page-shell";
+      shell.dataset.page = String(pageValue);
+      shell.dataset.rendered = "false";
+      shell.style.width = `${Math.floor(width)}px`;
+      shell.style.height = `${Math.floor(height)}px`;
+      shell.setAttribute("aria-label", `Page ${pageValue}`);
+
+      const label = document.createElement("span");
+      label.className = "page-shell-label";
+      label.textContent = `Page ${pageValue}`;
+
+      const canvas = document.createElement("canvas");
+      canvas.className = "continuous-canvas";
+      canvas.setAttribute("aria-label", `PDF page ${pageValue}`);
+
+      shell.append(label, canvas);
+      return shell;
+    }
+
+    async function loadChapter(index) {
       const thisRequest = ++requestId;
-      activeDocumentIndex = index;
+      activeChapterIndex = index;
       currentPage = 1;
       zoom = 1;
       pdfDocument = null;
+      cancelRendering();
+      setOptionsOpen(false);
 
-      const selected = documents[index];
+      const selected = chapters[index];
       currentTitle.textContent = selected.title;
-      openButton.href = selected.file;
-      downloadButton.href = selected.file;
-      updateNavigation();
+      updatePdfLinks(selected.file);
+      updateChapterNavigation();
       updatePageControls();
       showStatus("Opening the PDF…", "Please wait a moment.");
-
-      if (renderTask) {
-        try { renderTask.cancel(); } catch (_) {}
-        renderTask = null;
-      }
 
       if (loadingTask) {
         try { await loadingTask.destroy(); } catch (_) {}
@@ -677,106 +882,194 @@
         };
 
         const loadedDocument = await loadingTask.promise;
+
         if (thisRequest !== requestId) {
           await loadedDocument.destroy();
           return;
         }
 
         pdfDocument = loadedDocument;
+        const firstPage = await pdfDocument.getPage(1);
+        const firstViewport = firstPage.getViewport({ scale: 1 });
+        firstPageRatio = firstViewport.height / firstViewport.width;
         updatePageControls();
-        await renderCurrentPage(true);
+        await preparePages(true, 1);
       } catch (error) {
         if (thisRequest !== requestId) return;
         console.error(error);
         showStatus(
           "The PDF could not be opened",
-          "Make sure the PDF file is uploaded beside index.html and that its filename uses the same lowercase spelling."
+          "Make sure the PDF is uploaded beside index.html and that its filename uses the same lowercase spelling."
         );
       }
     }
 
-    async function renderCurrentPage(resetScroll = false) {
+    async function preparePages(resetPosition = false, targetPage = currentPage) {
       if (!pdfDocument) return;
 
-      const thisRequest = requestId;
-      showStatus("Preparing the page…", `Page ${currentPage}`);
+      cancelRendering();
+      const generation = viewGeneration;
+      continuousPages.replaceChildren();
+      showStatus("Preparing the pages…", "The first pages will appear momentarily.");
 
-      if (renderTask) {
-        try { renderTask.cancel(); } catch (_) {}
-        renderTask = null;
+      const pageWidth = getAvailableWidth() * zoom;
+      const pageHeight = pageWidth * firstPageRatio;
+
+      for (let pageIndex = 1; pageIndex <= pdfDocument.numPages; pageIndex += 1) {
+        continuousPages.appendChild(createPageShell(pageIndex, pageWidth, pageHeight));
       }
 
+      pageObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            renderPage(Number(entry.target.dataset.page), generation);
+          }
+        });
+      }, {
+        root: viewerStage,
+        rootMargin: "900px 0px",
+        threshold: 0.01
+      });
+
+      continuousPages.querySelectorAll(".page-shell").forEach(shell => {
+        pageObserver.observe(shell);
+      });
+
+      await renderPage(targetPage, generation);
+      if (generation !== viewGeneration) return;
+
+      hideStatus();
+      requestAnimationFrame(() => {
+        goToPagePosition(targetPage, "auto", resetPosition);
+      });
+    }
+
+    async function renderPage(pageValue, generation = viewGeneration) {
+      if (!pdfDocument || generation !== viewGeneration) return;
+
+      const shell = continuousPages.querySelector(`.page-shell[data-page="${pageValue}"]`);
+      if (!shell || shell.dataset.rendered === "true" || shell.dataset.rendering === "true") return;
+
+      shell.dataset.rendering = "true";
+
       try {
-        const page = await pdfDocument.getPage(currentPage);
-        if (thisRequest !== requestId) return;
+        const page = await pdfDocument.getPage(pageValue);
+        if (generation !== viewGeneration) return;
 
         const baseViewport = page.getViewport({ scale: 1 });
-        const horizontalPadding = window.innerWidth <= 800 ? 18 : 32;
-        const availableWidth = Math.max(240, viewerStage.clientWidth - horizontalPadding);
-        const fitScale = availableWidth / baseViewport.width;
-        const displayScale = fitScale * zoom;
-        const viewport = page.getViewport({ scale: displayScale });
+        const fitScale = getAvailableWidth() / baseViewport.width;
+        const viewport = page.getViewport({ scale: fitScale * zoom });
+        const canvas = shell.querySelector("canvas");
+        const pixelRatio = getPixelRatio(viewport);
+        const context = sizeCanvas(canvas, viewport, pixelRatio);
 
-        let pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
-        const maxCanvasPixels = 16_000_000;
-        const requestedPixels = viewport.width * viewport.height * pixelRatio * pixelRatio;
-        if (requestedPixels > maxCanvasPixels) {
-          pixelRatio *= Math.sqrt(maxCanvasPixels / requestedPixels);
-        }
+        shell.style.width = `${Math.floor(viewport.width)}px`;
+        shell.style.height = `${Math.floor(viewport.height)}px`;
 
-        canvas.width = Math.max(1, Math.floor(viewport.width * pixelRatio));
-        canvas.height = Math.max(1, Math.floor(viewport.height * pixelRatio));
-        canvas.style.width = `${Math.floor(viewport.width)}px`;
-        canvas.style.height = `${Math.floor(viewport.height)}px`;
-
-        const context = canvas.getContext("2d", { alpha: false });
-        context.setTransform(1, 0, 0, 1, 0, 0);
-        context.fillStyle = "#ffffff";
-        context.fillRect(0, 0, canvas.width, canvas.height);
-
-        renderTask = page.render({
+        const task = page.render({
           canvasContext: context,
           viewport,
           transform: pixelRatio === 1 ? null : [pixelRatio, 0, 0, pixelRatio, 0, 0]
         });
 
-        await renderTask.promise;
-        renderTask = null;
-        if (thisRequest !== requestId) return;
+        renderTasks.set(pageValue, task);
+        await task.promise;
+        renderTasks.delete(pageValue);
 
-        updatePageControls();
-        hideStatus();
-        if (resetScroll) {
-          viewerStage.scrollTo({ top: 0, left: 0, behavior: "auto" });
-        }
+        if (generation !== viewGeneration) return;
+        shell.dataset.rendered = "true";
+        shell.classList.add("rendered");
       } catch (error) {
-        if (error?.name === "RenderingCancelledException") return;
-        console.error(error);
-        showStatus("This page could not be displayed", "Try reloading the website.");
+        renderTasks.delete(pageValue);
+        if (error?.name !== "RenderingCancelledException") {
+          console.error(error);
+        }
+      } finally {
+        if (shell) shell.dataset.rendering = "false";
       }
     }
 
-    function goToPage(page) {
+    function goToPagePosition(pageValue, behavior = "smooth", resetPosition = false) {
+      const shell = continuousPages.querySelector(`.page-shell[data-page="${pageValue}"]`);
+      if (!shell) return;
+
+      const top = resetPosition && pageValue === 1 ? 0 : Math.max(0, shell.offsetTop - 10);
+      const left = Math.max(
+        0,
+        shell.offsetLeft - Math.max(0, (viewerStage.clientWidth - shell.offsetWidth) / 2)
+      );
+
+      viewerStage.scrollTo({ top, left, behavior });
+    }
+
+    function updateCurrentPageFromPosition() {
       if (!pdfDocument) return;
-      const next = Math.min(pdfDocument.numPages, Math.max(1, Number(page) || 1));
-      if (next === currentPage) {
-        pageNumber.value = String(currentPage);
-        return;
+
+      const shells = Array.from(continuousPages.querySelectorAll(".page-shell"));
+      if (!shells.length) return;
+
+      const targetPosition = viewerStage.scrollTop + viewerStage.clientHeight * 0.35;
+      let closestPage = currentPage;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      shells.forEach(shell => {
+        const center = shell.offsetTop + shell.offsetHeight / 2;
+        const distance = Math.abs(center - targetPosition);
+
+        if (distance < closestDistance) {
+          closestDistance = distance;
+          closestPage = Number(shell.dataset.page);
+        }
+      });
+
+      if (closestPage !== currentPage) {
+        currentPage = closestPage;
+        updatePageControls();
       }
+
+      pruneDistantPages();
+    }
+
+    function pruneDistantPages() {
+      continuousPages.querySelectorAll(".page-shell.rendered").forEach(shell => {
+        const pageValue = Number(shell.dataset.page);
+        if (Math.abs(pageValue - currentPage) <= 5) return;
+        if (renderTasks.has(pageValue)) return;
+
+        const canvas = shell.querySelector("canvas");
+        canvas.width = 1;
+        canvas.height = 1;
+        canvas.style.width = "1px";
+        canvas.style.height = "1px";
+        shell.dataset.rendered = "false";
+        shell.classList.remove("rendered");
+      });
+    }
+
+    function goToPage(pageValue) {
+      if (!pdfDocument) return;
+
+      const next = Math.min(pdfDocument.numPages, Math.max(1, Number(pageValue) || 1));
       currentPage = next;
       updatePageControls();
-      renderCurrentPage(true);
+      renderPage(next);
+      goToPagePosition(next);
     }
 
     function setZoom(nextZoom) {
       if (!pdfDocument) return;
+
       zoom = Math.min(3, Math.max(0.6, Math.round(nextZoom * 10) / 10));
       updatePageControls();
-      renderCurrentPage(false);
+      preparePages(false, currentPage);
     }
 
-    mobileSelect.addEventListener("change", event => {
-      loadDocument(Number(event.target.value));
+    optionsToggle.addEventListener("click", () => {
+      setOptionsOpen(mobileOptionsPanel.hidden);
+    });
+
+    mobileChapterSelect.addEventListener("change", event => {
+      loadChapter(Number(event.target.value));
     });
 
     previousPage.addEventListener("click", () => goToPage(currentPage - 1));
@@ -791,21 +1084,40 @@
       }
     });
 
-    zoomOut.addEventListener("click", () => setZoom(zoom - 0.2));
-    zoomIn.addEventListener("click", () => setZoom(zoom + 0.2));
-    fitButton.addEventListener("click", () => setZoom(1));
-
-    fullscreenButton.addEventListener("click", async () => {
-      try {
-        if (!document.fullscreenElement) {
-          await viewerStage.requestFullscreen();
-        } else {
-          await document.exitFullscreen();
-        }
-      } catch (_) {
-        viewerStage.scrollIntoView({ behavior: "smooth", block: "start" });
-      }
+    zoomOutButtons.forEach(button => {
+      button.addEventListener("click", () => setZoom(zoom - 0.2));
     });
+
+    zoomInButtons.forEach(button => {
+      button.addEventListener("click", () => setZoom(zoom + 0.2));
+    });
+
+    fitButtons.forEach(button => {
+      button.addEventListener("click", () => setZoom(1));
+    });
+
+    fullscreenButtons.forEach(button => {
+      button.addEventListener("click", async () => {
+        try {
+          if (!document.fullscreenElement) {
+            await viewerStage.requestFullscreen();
+          } else {
+            await document.exitFullscreen();
+          }
+        } catch (_) {
+          viewerStage.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    viewerStage.addEventListener("scroll", () => {
+      if (scrollFrame) return;
+
+      scrollFrame = requestAnimationFrame(() => {
+        scrollFrame = null;
+        updateCurrentPageFromPosition();
+      });
+    }, { passive: true });
 
     window.addEventListener("keydown", event => {
       if (event.target instanceof HTMLInputElement || event.target instanceof HTMLSelectElement) return;
@@ -818,14 +1130,15 @@
     window.addEventListener("resize", () => {
       clearTimeout(resizeTimer);
       resizeTimer = setTimeout(() => {
-        if (pdfDocument) renderCurrentPage(false);
-      }, 220);
+        if (!pdfDocument) return;
+        preparePages(false, currentPage);
+      }, 240);
     });
 
-    buildNavigation();
-    updateNavigation();
+    buildChapterNavigation();
+    updateChapterNavigation();
     updatePageControls();
-    loadDocument(0);
+    loadChapter(0);
   </script>
 </body>
 </html>
