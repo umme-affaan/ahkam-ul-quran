@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f0df" />
+  <title>Ahkam ul Quran</title>
+  <style>
+    :root {
+      --cream: #f7f0df;
+      --paper: #fffdf8;
+      --green: #244f46;
+      --green-2: #376d61;
+      --gold: #b88a3b;
+      --gold-soft: #e5d4ad;
+      --coral: #b75f52;
+      --ink: #21302c;
+      --muted: #6d766f;
+      --line: #ddd2b9;
+      --shadow: 0 14px 36px rgba(46, 54, 49, 0.14);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { height: 100%; }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background:
+        radial-gradient(circle at 20px 20px, rgba(184,138,59,.10) 1.5px, transparent 1.7px) 0 0 / 40px 40px,
+        linear-gradient(45deg, transparent 48%, rgba(55,109,97,.05) 49%, rgba(55,109,97,.05) 51%, transparent 52%) 0 0 / 48px 48px,
+        linear-gradient(-45deg, transparent 48%, rgba(183,95,82,.035) 49%, rgba(183,95,82,.035) 51%, transparent 52%) 0 0 / 48px 48px,
+        var(--cream);
+      font-family: Georgia, "Times New Roman", serif;
+      overflow: hidden;
+    }
+
+    button, select, a { font: inherit; }
+
+    .site-shell {
+      height: 100dvh;
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      padding: 14px;
+      gap: 12px;
+    }
+
+    .topbar {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 16px;
+      min-height: 82px;
+      padding: 14px 18px;
+      border: 1px solid rgba(184,138,59,.45);
+      border-radius: var(--radius);
+      background: rgba(255,253,248,.94);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .topbar::before,
+    .topbar::after {
+      content: "";
+      position: absolute;
+      width: 130px;
+      height: 130px;
+      border: 2px solid rgba(184,138,59,.25);
+      transform: rotate(45deg);
+      pointer-events: none;
+    }
+
+    .topbar::before { left: -88px; top: -88px; }
+    .topbar::after { right: -88px; bottom: -88px; }
+
+    .brand { min-width: 0; position: relative; z-index: 1; }
+
+    .brand h1 {
+      margin: 0;
+      color: var(--green);
+      font-size: clamp(1.55rem, 3vw, 2.25rem);
+      line-height: 1.05;
+      letter-spacing: .015em;
+    }
+
+    .brand p {
+      margin: 7px 0 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .mobile-picker {
+      display: none;
+      position: relative;
+      z-index: 1;
+      min-width: 0;
+    }
+
+    .mobile-picker label {
+      display: block;
+      margin-bottom: 5px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: .92rem;
+    }
+
+    .mobile-picker select {
+      width: 100%;
+      min-height: 48px;
+      padding: 0 42px 0 13px;
+      border: 2px solid var(--gold-soft);
+      border-radius: 12px;
+      color: var(--ink);
+      background: var(--paper);
+      font-size: 1rem;
+    }
+
+    .layout {
+      min-height: 0;
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr);
+      gap: 12px;
+    }
+
+    .sidebar,
+    .reader-card {
+      min-height: 0;
+      border: 1px solid rgba(184,138,59,.42);
+      border-radius: var(--radius);
+      background: rgba(255,253,248,.96);
+      box-shadow: var(--shadow);
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .sidebar-title {
+      padding: 18px 18px 12px;
+      color: var(--green);
+      font-size: 1.22rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .document-list {
+      padding: 10px;
+      overflow: auto;
+      overscroll-behavior: contain;
+    }
+
+    .doc-button {
+      width: 100%;
+      min-height: 54px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 12px;
+      margin: 0 0 8px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      color: var(--ink);
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      font-size: 1.05rem;
+      transition: background .15s ease, border-color .15s ease, transform .15s ease;
+    }
+
+    .doc-button:hover {
+      background: #f7f1e3;
+      border-color: var(--gold-soft);
+    }
+
+    .doc-button:active { transform: translateY(1px); }
+
+    .doc-button.active {
+      color: #fff;
+      background: var(--green);
+      border-color: var(--green);
+    }
+
+    .doc-icon {
+      flex: 0 0 auto;
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      color: var(--coral);
+      background: #f7e8e4;
+      font-size: .92rem;
+      font-weight: 700;
+    }
+
+    .doc-button.active .doc-icon {
+      color: var(--green);
+      background: #fff9ea;
+    }
+
+    .reader-card {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr);
+      overflow: hidden;
+    }
+
+    .reader-toolbar {
+      min-height: 64px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--line);
+      background: linear-gradient(180deg, #fffdf8, #faf4e8);
+    }
+
+    .current-title {
+      min-width: 0;
+      flex: 1 1 auto;
+      padding: 0 8px;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 1.1rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toolbar-button {
+      min-height: 44px;
+      min-width: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 13px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 11px;
+      color: var(--green);
+      background: var(--paper);
+      text-decoration: none;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .toolbar-button:hover { background: #f7f0df; }
+
+    .pdf-area {
+      position: relative;
+      min-height: 0;
+      background:
+        linear-gradient(90deg, rgba(184,138,59,.06), transparent 8%, transparent 92%, rgba(184,138,59,.06)),
+        #d8d6d0;
+    }
+
+    .pdf-frame {
+      width: 100%;
+      height: 100%;
+      display: block;
+      border: 0;
+      background: #ecebe7;
+    }
+
+    .loading {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      color: var(--green);
+      background: rgba(255,253,248,.92);
+      text-align: center;
+      font-size: 1.1rem;
+      z-index: 2;
+    }
+
+    .loading[hidden] { display: none; }
+
+    .fallback {
+      max-width: 560px;
+      padding: 26px;
+      border: 1px solid var(--gold-soft);
+      border-radius: 16px;
+      background: var(--paper);
+      box-shadow: var(--shadow);
+    }
+
+    .fallback h2 { margin: 0 0 8px; color: var(--green); }
+    .fallback p { margin: 0 0 18px; line-height: 1.6; }
+
+    .focus-ring:focus-visible,
+    button:focus-visible,
+    select:focus-visible,
+    a:focus-visible {
+      outline: 4px solid rgba(183,95,82,.28);
+      outline-offset: 2px;
+    }
+
+    @media (max-width: 800px) {
+      body { overflow: auto; }
+
+      .site-shell {
+        min-height: 100dvh;
+        height: auto;
+        padding: 8px;
+        gap: 8px;
+      }
+
+      .topbar {
+        grid-template-columns: minmax(0, 1fr);
+        min-height: 0;
+        padding: 13px;
+        gap: 12px;
+      }
+
+      .brand p { display: none; }
+      .mobile-picker { display: block; }
+
+      .layout {
+        display: block;
+        min-height: 0;
+      }
+
+      .sidebar { display: none; }
+
+      .reader-card {
+        height: calc(100dvh - 138px);
+        min-height: 560px;
+        border-radius: 14px;
+      }
+
+      .reader-toolbar {
+        min-height: 58px;
+        padding: 7px;
+        gap: 6px;
+      }
+
+      .current-title {
+        font-size: 1rem;
+        padding-left: 6px;
+      }
+
+      .toolbar-button {
+        min-height: 42px;
+        min-width: 42px;
+        padding: 0 10px;
+      }
+
+      .toolbar-button .button-text { display: none; }
+    }
+
+    @media (max-width: 430px) {
+      .brand h1 { font-size: 1.45rem; }
+      .reader-card { height: calc(100dvh - 132px); min-height: 500px; }
+      .current-title { max-width: 45vw; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      * { scroll-behavior: auto !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="site-shell">
+    <header class="topbar">
+      <div class="brand">
+        <h1>Ahkam ul Quran</h1>
+        <p>Select a reading from the contents and begin.</p>
+      </div>
+
+      <div class="mobile-picker">
+        <label for="mobileSelect">Choose a reading</label>
+        <select id="mobileSelect" aria-label="Choose a reading"></select>
+      </div>
+    </header>
+
+    <section class="layout" aria-label="PDF reader">
+      <aside class="sidebar" aria-label="Contents">
+        <div class="sidebar-title">Contents</div>
+        <nav id="documentList" class="document-list"></nav>
+      </aside>
+
+      <section class="reader-card">
+        <div class="reader-toolbar">
+          <div id="currentTitle" class="current-title">Introduction</div>
+          <a id="openButton" class="toolbar-button" href="intro.pdf" target="_blank" rel="noopener">
+            ↗ <span class="button-text">Open</span>
+          </a>
+          <a id="downloadButton" class="toolbar-button" href="intro.pdf" download>
+            ↓ <span class="button-text">Download</span>
+          </a>
+          <button id="fullscreenButton" class="toolbar-button" type="button" aria-label="Full screen">
+            ⛶ <span class="button-text">Full screen</span>
+          </button>
+        </div>
+
+        <div id="pdfArea" class="pdf-area">
+          <div id="loading" class="loading">Opening the PDF…</div>
+          <iframe
+            id="pdfFrame"
+            class="pdf-frame"
+            title="Ahkam ul Quran PDF"
+            src="intro.pdf#toolbar=1&navpanes=0&view=FitH"
+          ></iframe>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const documents = [
+      { title: "Introduction", file: "intro.pdf" },
+      ...Array.from({ length: 10 }, (_, index) => ({
+        title: `Part ${index + 1}`,
+        file: `${index + 1}.pdf`
+      }))
+    ];
+
+    const list = document.getElementById("documentList");
+    const mobileSelect = document.getElementById("mobileSelect");
+    const frame = document.getElementById("pdfFrame");
+    const loading = document.getElementById("loading");
+    const currentTitle = document.getElementById("currentTitle");
+    const openButton = document.getElementById("openButton");
+    const downloadButton = document.getElementById("downloadButton");
+    const fullscreenButton = document.getElementById("fullscreenButton");
+    const pdfArea = document.getElementById("pdfArea");
+
+    let activeIndex = 0;
+
+    function buildNavigation() {
+      documents.forEach((documentItem, index) => {
+        const button = document.createElement("button");
+        button.type = "button";
+        button.className = "doc-button";
+        button.dataset.index = String(index);
+        button.innerHTML = `<span class="doc-icon">PDF</span><span>${documentItem.title}</span>`;
+        button.addEventListener("click", () => openDocument(index));
+        list.appendChild(button);
+
+        const option = document.createElement("option");
+        option.value = String(index);
+        option.textContent = documentItem.title;
+        mobileSelect.appendChild(option);
+      });
+    }
+
+    function openDocument(index) {
+      activeIndex = index;
+      const selected = documents[index];
+      const source = `${selected.file}#toolbar=1&navpanes=0&view=FitH`;
+
+      loading.hidden = false;
+      currentTitle.textContent = selected.title;
+      frame.title = `${selected.title} PDF`;
+      frame.src = source;
+      openButton.href = selected.file;
+      downloadButton.href = selected.file;
+      mobileSelect.value = String(index);
+
+      document.querySelectorAll(".doc-button").forEach((button, buttonIndex) => {
+        const isActive = buttonIndex === index;
+        button.classList.toggle("active", isActive);
+        button.setAttribute("aria-current", isActive ? "page" : "false");
+      });
+
+      try {
+        localStorage.setItem("ahkam-current-document", String(index));
+      } catch (_) {}
+    }
+
+    frame.addEventListener("load", () => {
+      window.setTimeout(() => { loading.hidden = true; }, 250);
+    });
+
+    mobileSelect.addEventListener("change", (event) => {
+      openDocument(Number(event.target.value));
+    });
+
+    fullscreenButton.addEventListener("click", async () => {
+      try {
+        if (!document.fullscreenElement) {
+          await pdfArea.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (_) {
+        window.open(documents[activeIndex].file, "_blank", "noopener");
+      }
+    });
+
+    buildNavigation();
+
+    let initialIndex = 0;
+    try {
+      const saved = Number(localStorage.getItem("ahkam-current-document"));
+      if (Number.isInteger(saved) && saved >= 0 && saved < documents.length) {
+        initialIndex = saved;
+      }
+    } catch (_) {}
+
+    openDocument(initialIndex);
+  </script>
+</body>
+</html>
